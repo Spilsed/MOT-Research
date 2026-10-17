@@ -1,0 +1,8 @@
+%% The next part about mass and mean seemed redundant because we could fold them into a block like ($m=\mu(\mathbb{R})$, mean $=\int x\,d\mu/m$).
+If mass isn't 1 the mean should be the normalized one and vice versa, so the 'same mean' condition seemed a bit awkward. %%
+
+%% edits for : (main thing is that "Forward price for that $K$" is incorrect)
+ Mass of the distribution is the total probability (usually 1)
+Mean is the average value (about the forward price for that $K$)
+Real markets have finite $K$ (every $n$ dollars) so you can't get the real $\mu_{t}$
+Martingale $\mathbb{E}[X_{1}|X_{0}]=X_{0}$ %%
