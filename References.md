@@ -1,0 +1,12 @@
+- Fithian, Will, (2023). Measure Theory Basics, https://www.stat.berkeley.edu/~wfithian/courses/stat210a/measure-theory-basics.html
+- UC Irvine, https://webapps.math.uci.edu/~mfinkels/140T/chapter9.pdf
+- Berman, Dana, McGill School of Computer Science, https://www.cs.mcgill.ca/~dberma3/notes/Topo.pdf
+- Duke University, Metric Spaces & Topology, https://pfister.ee.duke.edu/courses/ece586/notes_ch2.pdf
+- MIT Mathematics, The Lebesgue Integral, https://math.mit.edu/~rbm/18-102-S14/Chapter2.pdf
+- Jagannathan, Krishna, Kolla, Ravi, Sharma, Aseem, Hegde, Vishakh (2015). Lecture 7: Borel Sets and Lebesgue Measure, https://www.ee.iitm.ac.in/~krishnaj/EE5110_files/notes/lecture7_Borel%20Sets%20and%20Lebesgue%20Measure.pdf
+- Yale University, Analytic Sets, http://www.stat.yale.edu/~pollard/Courses/603.fall04/notes/analytic-sets.pdf
+- Acciaio, B., Backhoff, J., & Pammer, G. (2022). Quantitative Fundamental Theorem of Asset Pricing.
+- Acciaio, B., Beiglböck, M., Kolosov, E., & Pammer, G. (2025). Strassen’s theorem for biased convex order.
+- Agazzotti, G., Chambolle, A., & Royer, C. W. (2026). A Network Simplex Framework For Discrete Unbalanced Optimal Transport
+- Alfonsi, A., Corbetta, J., & Jourdain, B. (2017). Sampling of probability measures in the convex order by Wasserstein projection
+- Beier, F., von Lindheim, J., Neumayer, S., & Steidl, G. (2021). Unbalanced Multi-Marginal Optimal Transport
