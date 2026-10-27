@@ -64,3 +64,16 @@ theorem slack_link : slack g3 (spread3 - delta3) k1 = 2 / 3 := sorry
 
 /-- Reversing the link makes the slack negative, so no martingale coupling runs the other way. -/
 theorem slack_reversed : slack g3 (delta3 - spread3) k1 = -(2 / 3) := sorry
+
+/-! # The martingale coupling witness -/
+
+/-- The martingale coupling `δ₁ → ⅔δ₀ + ⅓δ₃`: mass `2/3` from `x₁` to `x₀` and `1/3` from
+`x₁` to `x₂`, nothing elsewhere. -/
+noncomputable def pF : Fin 3 → Fin 3 → ℝ := fun i j =>
+  if i.val = 1 then (if j.val = 0 then 2 / 3 else if j.val = 2 then 1 / 3 else 0) else 0
+
+theorem pF_rows (i : Fin 3) : ∑ j, pF i j = delta3 i := sorry
+theorem pF_cols (j : Fin 3) : ∑ i, pF i j = spread3 j := sorry
+theorem pF_martingale (i : Fin 3) : ∑ j, pF i j * g3 j = g3 i * ∑ j, pF i j := sorry
+theorem pF_martingale' (i : Fin 3) : ∑ j, pF i j * g3 j = g3 i * delta3 i := sorry
+
