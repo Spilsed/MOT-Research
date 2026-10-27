@@ -38,3 +38,29 @@ theorem mean_spread3 : mean g3 spread3 = 1 := sorry
 convex-order statement about this pair. -/
 theorem mass_eq : totalMass delta3 = totalMass spread3 := sorry
 theorem mean_eq : mean g3 delta3 = mean g3 spread3 := sorry
+
+/-! # Call curves at the interior strike, and the direction of convex order -/
+
+/-- The paper's call curve `C_μ(x₁) = put g3 μ (g3 1)` at both levels. -/
+theorem put_delta_one : put g3 delta3 (g3 k1) = 0 := sorry
+theorem put_spread_one : put g3 spread3 (g3 k1) = 2 / 3 := sorry
+
+/-- The repository's put-shaped functional at the same strike. -/
+theorem call_delta_one : call g3 delta3 (g3 k1) = 0 := sorry
+theorem call_spread_one : call g3 spread3 (g3 k1) = 2 / 3 := sorry
+
+/-- **Convex order holds in the consistent direction** `δ₁ ⪯cx ⅔δ₀ + ⅓δ₃`: by the finite
+call-curve test `Mot.Order.call_test`. -/
+theorem cx_delta_spread : cxBelow 3 g3 delta3 spread3 := sorry
+
+/-- **Convex order fails in the reversed direction**, witnessed at the interior strike:
+`C_{spread3}(x₁) − C_{delta3}(x₁) = 2/3 > 0` -/
+theorem cx_gap_reversed : put g3 spread3 (g3 k1) - put g3 delta3 (g3 k1) = 2 / 3 := sorry
+
+theorem not_cx_reversed : ¬ cxBelow 3 g3 spread3 delta3 := sorry
+
+/-- The convex-order slack of the link. -/
+theorem slack_link : slack g3 (spread3 - delta3) k1 = 2 / 3 := sorry
+
+/-- Reversing the link makes the slack negative, so no martingale coupling runs the other way. -/
+theorem slack_reversed : slack g3 (delta3 - spread3) k1 = -(2 / 3) := sorry
