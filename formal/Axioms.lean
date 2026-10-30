@@ -102,3 +102,34 @@ theorem rhoLink_one : rhoLink 1 = spread3 := sorry
 (`def:injected`, `Mot.Chain.injected`): `E[(Y − X)²] = 𝒱(ρ) = Σ_k Q_k θ_k = 2`. -/
 theorem qv_eq_injected : ∑ i : Fin 3, ∑ j : Fin 3, pF i j * (g3 j - g3 i)^2
     = injected g3 1 rhoLink := sorry
+
+/-! # A reversed quote, priced exactly -/
+
+noncomputable def rev : Dual.Chain 2 3 := ![spread3, delta3]
+
+theorem rev_zero : rev 0 = spread3 := sorry
+theorem rev_one : rev 1 = delta3 := sorry
+
+theorem sum_fin3_eval (f : Fin 3 → ℝ) :
+    ∑ i : Fin 3, f i = f 0 + f 1 + f 2 := sorry
+
+theorem sum_fin2_eval (f : Fin 2 → ℝ) :
+    ∑ t : Fin 2, f t = f 0 + f 1 := sorry
+
+theorem delta3_0 : delta3 0 = (0 : ℝ) := sorry
+theorem delta3_1 : delta3 1 = (1 : ℝ) := sorry
+theorem delta3_2 : delta3 2 = (0 : ℝ) := sorry
+theorem spread3_0 : spread3 0 = (2 / 3 : ℝ) := sorry
+theorem spread3_1 : spread3 1 = (0 : ℝ) := sorry
+theorem spread3_2 : spread3 2 = (1 / 3 : ℝ) := sorry
+
+theorem fin3_cases (k : Fin 3) : k = 0 ∨ k = 1 ∨ k = 2 := sorry
+theorem fin2_cases' (k : Fin 2) : k = 0 ∨ k = 1 := sorry
+
+theorem g3_zero : g3 0 = (0 : ℝ) := sorry
+theorem g3_one : g3 1 = (1 : ℝ) := sorry
+theorem g3_two : g3 2 = (3 : ℝ) := sorry
+
+theorem m3_zero : (![0, 3, 0] : Mass 3) 0 = (0 : ℝ) := sorry
+theorem m3_one : (![0, 3, 0] : Mass 3) 1 = (3 : ℝ) := sorry
+theorem m3_two : (![0, 3, 0] : Mass 3) 2 = (0 : ℝ) := sorry
