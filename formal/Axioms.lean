@@ -77,3 +77,28 @@ theorem pF_cols (j : Fin 3) : ∑ i, pF i j = spread3 j := sorry
 theorem pF_martingale (i : Fin 3) : ∑ j, pF i j * g3 j = g3 i * ∑ j, pF i j := sorry
 theorem pF_martingale' (i : Fin 3) : ∑ j, pF i j * g3 j = g3 i * delta3 i := sorry
 
+/-! # Its quadratic variation is the injected variance of the link -/
+
+/-- `E[(Y − X)²]` for the coupling `pF`. -/
+theorem pF_qv : ∑ i : Fin 3, ∑ j : Fin 3, pF i j * (g3 j - g3 i)^2 = 2 := sorry
+
+/-- `eq:qv`: the same number computed from the marginals alone — the coupling does not matter. -/
+theorem pF_qv_of_marginals : ∑ i : Fin 3, ∑ j : Fin 3, pF i j * (g3 j - g3 i)^2
+    = ∑ i : Fin 3, (g3 i)^2 * (spread3 i - delta3 i) := sorry
+
+/-- The quantity injected by the single hinge of `g3`: `Q₁ = x₂ − x₀ = 3` (`thm:variance`). -/
+theorem qAt_k1 : QAt g3 k1 = 3 := sorry
+
+/-- `θ₁ · Q₁ = (2/3) · 3 = 2`, the injected variance of this link (`eq:varid`). -/
+theorem theta_times_Q : slack g3 (spread3 - delta3) k1 * QAt g3 k1 = 2 := sorry
+
+/-- The one-link chain `ρ 0 = δ₁`, `ρ 1 = ⅔δ₀ + ⅓δ₃`. -/
+noncomputable def rhoLink : ℕ → Mass 3 := fun p => if p = 0 then delta3 else spread3
+
+theorem rhoLink_zero : rhoLink 0 = delta3 := sorry
+theorem rhoLink_one : rhoLink 1 = spread3 := sorry
+
+/-- **The coupling's quadratic variation is the injected variance of the link**
+(`def:injected`, `Mot.Chain.injected`): `E[(Y − X)²] = 𝒱(ρ) = Σ_k Q_k θ_k = 2`. -/
+theorem qv_eq_injected : ∑ i : Fin 3, ∑ j : Fin 3, pF i j * (g3 j - g3 i)^2
+    = injected g3 1 rhoLink := sorry
