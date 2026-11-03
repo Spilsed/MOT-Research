@@ -133,3 +133,78 @@ theorem g3_two : g3 2 = (3 : ℝ) := sorry
 theorem m3_zero : (![0, 3, 0] : Mass 3) 0 = (0 : ℝ) := sorry
 theorem m3_one : (![0, 3, 0] : Mass 3) 1 = (3 : ℝ) := sorry
 theorem m3_two : (![0, 3, 0] : Mass 3) 2 = (0 : ℝ) := sorry
+
+/-- Only the interior knot carries weight, so the call curve of the potential below is
+three times the hinge at x₁=1. -/
+theorem call_PhiCert (p : ℝ) : Mot.call g3 (![0, 3, 0] : Mass 3) p = 3 * max (p - 1) 0 := sorry
+
+/-- The potential Φ(y) = 1 - 2y + 3(y-1)⁺: affine part 1 - 2y plus three calls
+struck at the interior knot. Its values on the grid are 1, -1, 1. -/
+noncomputable def PhiCert : Dual.Potential 3 g3 where
+  a := 1
+  b := -2
+  c := ![0, 3, 0]
+  cNonneg := sorry
+  cKnots := sorry
+
+theorem PhiCert_a : PhiCert.a = (1 : ℝ) := sorry
+theorem PhiCert_b : PhiCert.b = (-2 : ℝ) := sorry
+theorem PhiCert_c : PhiCert.c = (![0, 3, 0] : Mass 3) := sorry
+
+theorem eval_PhiCert_zero : PhiCert.eval (g3 0) = (1 : ℝ) := sorry
+theorem eval_PhiCert_one : PhiCert.eval (g3 1) = (-1 : ℝ) := sorry
+theorem eval_PhiCert_two : PhiCert.eval (g3 2) = (1 : ℝ) := sorry
+
+/-- The two link endpoints of the single link of a two-level tree. -/
+@[simp] theorem link0_lower : (Pathwise.link0 : Dual.Link 2).lower = (0 : Fin 2) := sorry
+
+@[simp] theorem link0_upper : (Pathwise.link0 : Dual.Link 2).upper = (1 : Fin 2) := sorry
+
+/-- At level $0$ only the outgoing link is charged, so the potential term is
+-Φ(xᵢ); at level 1 it is +Φ(xᵢ). -/
+theorem potAt_rev_zero (i : Fin 3) :
+    Dual.potAt 2 3 g3 (fun _ => PhiCert) 0 i =
+      if i.val = 1 then (1 : ℝ) else (-1 : ℝ) := sorry
+
+theorem potAt_rev_one (i : Fin 3) :
+    Dual.potAt 2 3 g3 (fun _ => PhiCert) 1 i =
+      if i.val = 1 then (-1 : ℝ) else (1 : ℝ) := sorry
+
+/-- The certificate for the reversed profile -/
+noncomputable def Dcert : Dual.DualPoint 2 3 g3 where
+  w := fun t i =>
+    if t.val = 0 then
+      (if i.val = 1 then (-1 : ℝ) else (1 : ℝ))
+    else
+      (if i.val = 1 then (1 : ℝ) else (-1 : ℝ))
+  phi := fun _ => PhiCert
+  hbox := sorry
+  hwit := sorry
+
+@[simp] theorem Dcert_w_00 : Dcert.w 0 0 = (1 : ℝ) := sorry
+@[simp] theorem Dcert_w_01 : Dcert.w 0 1 = (-1 : ℝ) := sorry
+@[simp] theorem Dcert_w_02 : Dcert.w 0 2 = (1 : ℝ) := sorry
+@[simp] theorem Dcert_w_10 : Dcert.w 1 0 = (-1 : ℝ) := sorry
+@[simp] theorem Dcert_w_11 : Dcert.w 1 1 = (1 : ℝ) := sorry
+@[simp] theorem Dcert_w_12 : Dcert.w 1 2 = (-1 : ℝ) := sorry
+
+theorem dval_rev : Dual.dualValue 2 3 g3 rev Dcert = (2 : ℝ) := sorry
+
+theorem const_delta_feasible : Dual.RepairFeasible 2 3 g3 (fun _ => delta3) := sorry
+
+/-- The cost of that chain -/
+theorem tv_rev_const : (∑ t, Mot.tv ((fun _ => (delta3 : Mass 3)) t) (rev t)) = (2 : ℝ) := sorry
+
+/-- Weak duality turns the certificate into a lower bound on the cost of every admissible
+repair, hence on the infimum. -/
+theorem leak_rev_ge_two : (2 : ℝ) ≤ Dual.leak 2 3 g3 rev := sorry
+
+/-- ... and the constant point-mass repair is admissible, so the bound cannot be improved. -/
+theorem leak_rev_le_two : Dual.leak 2 3 g3 rev ≤ (2 : ℝ) := sorry
+
+/-- A quoted mean-preserving spread
+followed by a point mass costs exactly two to repair, and the dual certificate attains
+the same number. -/
+theorem leak_rev : Dual.leak 2 3 g3 rev = (2 : ℝ) := sorry
+
+end Mot.Axioms
