@@ -44,3 +44,24 @@ theorem tv_eq_zero_iff {μ ν : Mass n} (hmass : ∑ i, μ i = ∑ i, ν i) :
 keeps it fixed. -/
 def totalMass (μ : Mass n) : ℝ := ∑ i, μ i
 
+/-! # Call curves and the convex order -/
+
+/-- The call curve `p ↦ Σ_i (p − x_i)⁺ μ_i`, with `t⁺ := max t 0`. -/
+def call (x : Grid n) (μ : Mass n) (p : ℝ) : ℝ := ∑ i, max (p - x i) 0 * μ i
+
+/-- The put curve `p ↦ Σ_i (x_i − p)⁺ μ_i`. -/
+def put (x : Grid n) (μ : Mass n) (p : ℝ) : ℝ := ∑ i, max (x i - p) 0 * μ i
+
+/-- Call curves are convex and increasing in the strike. -/
+theorem call_mono (x : Grid n) (μ : Mass n) {p q : ℝ} (hpq : p ≤ q)
+    (hμ : IsProb μ) : call x μ p ≤ call x μ q := sorry
+
+/-- On a probability measure the call curve determines the put curve by
+put-call parity. -/
+theorem put_eq_call_add_mean_sub (x : Grid n) (μ : Mass n) (p : ℝ)
+    (hmass : totalMass μ = 1) :
+    put x μ p = call x μ p + mean x μ - p := sorry
+
+/-- Put-call parity for an unnormalised grid measure. -/
+theorem put_eq_call_add_total_sub (x : Grid n) (μ : Mass n) (p : ℝ) :
+    put x μ p = call x μ p + mean x μ - p * totalMass μ := sorry
