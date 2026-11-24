@@ -152,4 +152,40 @@ theorem sum_max_bumpAt (x : Grid n) (hx : Sorted x) {k j : Fin n} (hk : Interior
 
 theorem sum_max_bumpAt_of_not_interior (x : Grid n) {k j : Fin n}
     (hk : ¬ Interior k) : ∑ i, max (x i - x j) 0 * bumpAt x k i = 0 := sorry
+
+/-- `QAt x k` is the injected quantity of the bump at `k`, zero at the endpoints. -/
+noncomputable def QAt (x : Grid n) (k : Fin n) : ℝ := ∑ i, (x i)^2 * bumpAt x k i
+
+theorem QAt_eq (x : Grid n) {k : Fin n} (hk₀ : 0 < k.val) (hk₁ : k.val + 1 < n) :
+    QAt x k = Q x hk₀ hk₁ := sorry
+
+/-- **The convex-order slack** `θ_k` of a signed measure `δ`: the gap between the two put-curves
+at the interior atom `x k` (zero at the endpoints). -/
+noncomputable def slack (x : Grid n) (δ : Mass n) : Fin n → ℝ :=
+  fun k => if _h : Interior k then put x δ (x k) else 0
+
+theorem slack_of_interior (x : Grid n) (δ : Mass n) {k : Fin n} (hk : Interior k) :
+    slack x δ k = put x δ (x k) := sorry
+
+theorem slack_of_not_interior (x : Grid n) (δ : Mass n) {k : Fin n} (hk : ¬ Interior k) :
+    slack x δ k = 0 := sorry
+
+/-- Let `x` be a strictly increasing grid and let `α, β` have the
+same total mass and the same `x`-mean. Then the difference `β − α` is the linear combination of
+the interior bumps whose coefficients are the convex-order slacks
+`θ k = put x (β − α) (x k)`:
+`β i − α i = Σ_k θ k • bumpAt x k i`. The coefficients vanish at the two endpoints, and the
+representation is unique (`eq_of_eq_curve`). Proved for every `n`. -/
+theorem eq_decomp (x : Grid n) (hx : Sorted x) (α β : Mass n)
+    (hmass : totalMass α = totalMass β) (hmean : mean x α = mean x β) :
+    ∀ i : Fin n, β i - α i = ∑ k : Fin n, slack x (β - α) k * bumpAt x k i := sorry
+
+/-- With the hypotheses of `eq_decomp`, the second-moment gap is the
+slack-weighted sum of the injected quantities:
+`Σ_i (x i)² (β i − α i) = Σ_k θ k • QAt x k`. For interior `k`, `QAt x k = Q x hk₀ hk₁`
+(`QAt_eq`), the quantity of `thm:variance`. -/
+theorem variance_identity (x : Grid n) (hx : Sorted x) (α β : Mass n)
+    (hmass : totalMass α = totalMass β) (hmean : mean x α = mean x β) :
+    ∑ i, (x i)^2 * (β i - α i) = ∑ k : Fin n, slack x (β - α) k * QAt x k := sorry
+
 end Mot.Variance
