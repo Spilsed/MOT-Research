@@ -1,0 +1,6 @@
+- At each $M_{t}$ you only get a marginal distribution, the belief about $M_{t}$ in
+-  isolation (no information about how $M_{s}$ is linked to it)
+- Consistency: the chain is consistent if there exists a fair joint, meaning a joint law
+- of $(M_{0},\dots,M_{T})$ that is a martingale and has $\mu_{t}$ as its marginal at each $t$.
+	- If it is inconsistent then no single market model produces all the quotes, which means the chain admits a cross-maturity arbitrage.
+- Searching over the joints is slow (this is what path-wise is)
