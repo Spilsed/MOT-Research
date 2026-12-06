@@ -1,0 +1,25 @@
+- LP duality states that all LPs have a companion problem (its dual), built from the constraints rather than the variables
+- Strong duality says the two problems reach the same optimal value. It applies here automatically because
+- the primal is feasible ($m=0$, delete every column) and its objective is bounded below by $0$.
+- So one solve gives the repair, its cost $L$, and the optimal dual solution (the certificate). The dual optimal value equals $L$.
+	- The dual solution is a set of payoffs
+- Central financial claim is that the dual solution can be read as a portfolio
+	- bounded claim $w$ at a $M_{t}$
+		- A contract paying $[-1, 1]$ depending on where the maturity's price lands. Bounded to where
+    - no single outcome can pay more than one unit of cash
+		- The bound comes from the fit rows: added and removed mass both cost $1$ per unit, so dual
+    - feasibility forces $|w_{t}(x)|\leq1$ ($L^{1}$ cost is dual to a sup-norm bound on payoffs)
+	- Cash amount at link
+		- A deposit taken back at $M_{t+1}$, nets to zero
+	- Forward position at link
+		- A forward contract between two maturities, forwards cost nothing to enter
+	- Non negative weight on a strike
+		- A calendar spread on calls at that strike: long the later call, sell the closer to expiration call.
+    - Nonnegative value under any fair chain, hence the nonnegative weights. (Not a butterfly, which is three strikes at one maturity.)
+	- Whole bundle in a link
+		- A package held across two maturities (called a potential). The affine part (cash plus forward) costs nothing,
+    - and the calendar spread part has nonnegative value under any fair chain.
+- The certificate says: this portfolio costs $L$ at the quoted prices but is worth at most $0$ under
+- any fair chain, so no consistent chain is closer than $L$.
+- The potentials are each a bowl shaped (convex) curve built from a straight line plus a stack of payoffs.
+- Between two neighboring maturities you go long the package at one end and short it at the other. When you add up all the maturities the intermediate terms cancel out (the canceling is called telescoping). (TODO: verify exact cancellation and signs against the source derivation)
