@@ -1,0 +1,23 @@
+- $A$ is "at least as spread out" as $B$ if they have the same average but $A$ gives more weight to the extremes
+	- This is convex order: $B\leq_{cx}A$, meaning $\mathbb{E}\varphi(B)\leq\mathbb{E}\varphi(A)$ for every convex $\varphi$
+	- $A$ is at least as spread out as $B$ $\iff$ they have the same total mass, same mean, and $A$'s call curve sits
+ - everywhere above $B$'s call curve
+- Because the far future should always be more uncertain than the near future it means that $M_{t}\leq_{cx}M_{t+1}$
+	- So uncertainty increases, but average stays the same
+	- The actual reason is martingale plus Jensen:
+ - $\mathbb{E}\varphi(M_{t})=\mathbb{E}\varphi(\mathbb{E}[M_{t+1}|M_{0},\dots,M_{t}])\leq\mathbb{E}\varphi(M_{t+1})$ for convex $\varphi$.
+ - This is the easy direction of Strassen's theorem.
+- A mean preserving spread is a basic move you can do. Take some probability mass $p$ from $x$ and give $p\frac{b}{a+b}$ to $x-a$
+- and $p\frac{a}{a+b}$ to $x+b$, keeping the average the same. (The equal split $a=b=c$ puts $p/2$ at each of $x\pm c$.)
+	- $A$ is more spread out than $B$ means the difference between them is a combination of mean preserving spreads of non
+ -  negative amounts (in general this needs spreads off the grid, or a limit)
+- Strassen's Theorem: for two marginals, a fair joint exists $\iff$ $\mu_{0}\leq_{cx}\mu_{1}$
+	- Columns are in spread-out order $\iff$ a fair joint exists
+	- This is how you avoid the path wise calculations, checking the columns against each other is enough
+	- For more than two $t$ the same thing holds (Kellerer's result): a fair joint of the whole chain
+ - exists $\iff$ $\mu_{t}\leq_{cx}\mu_{t+1}$ for every neighboring pair. Convex order is transitive, so neighbors are enough.
+		- The mechanism for this is splicing. You glue fair joints together into a single fair process
+   (glue the coupling of $(M_{t},M_{t+1})$ to the one of $(M_{t+1},M_{t+2})$ along the shared $M_{t+1}$,
+   conditionally independent given $M_{t+1}$)
+- Checking consistency gives a binary yes/no
+	- This is almost useless because real option chains are almost always inconsistent from rounding error, stale quotes, thin strikes
