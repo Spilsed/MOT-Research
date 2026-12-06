@@ -1,0 +1,11 @@
+- For finitely supported marginals we can answer how far we are from a fair model in polynomial time
+- (in the number of strikes and maturities) without worrying about the paths
+- Fit rows: link repaired column to quoted column and the amount of change charged
+	- $\nu_{t}(x)-\mu_{t}(x)=a_{t}(x)-r_{t}(x)$ with $a,r\geq0$, objective $\min\sum(a+r)$.
+  - The optimum never has both positive at one point, so $a+r=|\nu-\mu|$ and the cost is the $L^{1}$ distance.
+- Mass rows: force every $M_{t}$ to the end with the same total probability (the common value $m$ is free)
+- Mean rows: force every $M_{t}$ to end with the same mean (same raw first moment $\int x\,d\nu_{t}$,
+- the common value free, which keeps the row linear)
+- Call-curve rows: enforce convex order between neighbors, checked at a finite number of $K$.
+	- On a finite grid it is enough to check the call curves at the interior positions of the
+  -  combined grid (everywhere else the comparison is implied by matching the mass and mean)
