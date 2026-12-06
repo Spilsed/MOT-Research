@@ -1,0 +1,12 @@
+- There are two ways to write the repair problem as an LP
+	- Path-space formulation
+		- Make a variable for every possible complete history of the asset across all $M_{t}$.
+		- Suppose $k$ is the strikes and $m$ is the maturities. That gives $k^m$, exponential.
+		- $9$ strikes and $12$ maturities you get $9^{12}=280\text{ billion}$ histories
+	- Level formulation
+		- Make a variable for each quoted column entry, how much probability should end up at this $K$
+    - at this $M_{t}$, plus the constraints that neighboring columns share mass, share mean, and have ordered call curves.
+		- The same $9$ strike, $12$ maturity surface becomes $324$ variables and $207$ constraints
+			- Variables: $3\times108$ (repaired mass $\nu_{t}(x)$, amount added, amount removed, one of each per quoted point)
+			- Constraints: $108+11+11+77$ (fit, mass, mean, call-curve; $11$ links between $12$ maturities, $7$ interior grid points per link)
+		- Not faster than every alternative (it is a dense LP)
