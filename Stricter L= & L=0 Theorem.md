@@ -1,0 +1,14 @@
+- The stricter $L^=$
+	- Requires that each column keeps its quoted total mass
+	- Never cheaper than $L$
+	- Possibly infeasible
+		- Happens when the quoted columns have different total masses, since convex order needs equal masses.
+    - With equal quoted masses it is always feasible (put every column on a common point).
+	- On a finer grid a mass-preserving repair always exists.(TODO: unresolved, see the quoted masses in my setup)
+
+	- Never actually found $L<L^=$ in testing (all $L=L^=$). This is empirical, not proven.
+- $L=0\iff$ the chain is consistent (proven). One direction: a consistent chain is its own repair at
+- cost $0$. Other direction: the min is attained because this is an LP.
+- $L$ equals the cheapest distance to a chain that comes from a fair pricing model (not just a chain that passes the pair wise convex test)
+	- This is not obvious because the repair problem only imposes convex ordering between neighboring $M_{t}$.
+  - The theorem states that these purely local checks is enough to prove that a global fair model exists (Strassen plus Kellerer, using transitivity of convex order).
