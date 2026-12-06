@@ -1,0 +1,13 @@
+- You can change the columns (the quoted marginals $\mu_{t}$), writing $\nu_{t}$ for the repaired column:
+	- add probability to $x$, remove it from $y$
+	- each $\nu_{t}$ stays nonnegative and on the original grid
+- Cost of repair: the total probability mass added or removed, summed over all $M_{t}$, which is $\sum_{t}\|\mu_{t}-\nu_{t}\|_{TV}$
+- "Amount moved" is total variation ($||\cdot||_{TV}$), defined here as $\|\mu-\nu\|_{TV}=\sum_{x}|\mu(x)-\nu(x)|$
+	- For bar charts it is the sum of height changes
+	- This is twice the usual probability TV when the masses match. Here it equals mass added plus mass removed.
+- $L=\min\sum_{t}\|\mu_{t}-\nu_{t}\|_{TV}$ over all consistent chains $(\nu_{t})$, the smallest possible cost of a repair that makes 
+the chain consistent
+	- The min is attained because this is an LP
+- The cheapest repair is the minimal repair
+- The difference $\nu_{t}-\mu_{t}$ between the fair chain and the real chain at $M_{t}$ is called the 
+created/destroyed mass at that $M_{t}$ (positive part created, negative part destroyed)
